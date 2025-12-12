@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-5">
+  <h2 class="text-center mb-4">🔐 Security Tips</h2>
+
+  <!-- Search box -->
+  <div class="card shadow-sm border-0 rounded-4 mb-4">
+        <div class="card-body p-4">
+          <div class="input-group input-group-lg">
+            <span class="input-group-text border-end-0">
+              <span class="text-muted">🔍</span>
+            </span>
+            <input type="text" id="searchBox" class="form-control border-start-0" placeholder="Search tips (e.g., password, phishing, email)">
+          </div>
+          <div class="form-text mt-2">
+            <small class="text-muted">
+              <span class="me-1">💡</span> Type keywords to find relevant security tips and best practices
+            </small>
+          </div>
+        </div>
+    </div>
+
+  <!-- Accordion for tips -->
+  <div class="accordion" id="tipsAccordion">
+    {% for category, tip in tips.items %}
+    <div class="accordion-item">
+      <h2 class="accordion-header" id="heading{{ forloop.counter }}">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+          data-bs-target="#collapse{{ forloop.counter }}" aria-expanded="false"
+          aria-controls="collapse{{ forloop.counter }}">
+          {{ category }}
+        </button>
+      </h2>
+      <div id="collapse{{ forloop.counter }}" class="accordion-collapse collapse"
+        aria-labelledby="heading{{ forloop.counter }}" data-bs-parent="#tipsAccordion">
+        <div class="accordion-body">
+          <ul>
+            {% for ti in tip %}
+            <li class="tip-text">{{ ti }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<script>
+// === Search & Auto Expand ===
+document.getElementById("searchBox").addEventListener("input", function () {
+  let query = this.value.toLowerCase();
+  let items = document.querySelectorAll(".accordion-item");
+
+  items.forEach(item => {
+    let tips = item.querySelectorAll(".tip-text");
+    let found = false;
+
+    tips.forEach(tip => {
+      let text = tip.textContent.toLowerCase();
+      if (query && text.includes(query)) {
+        tip.innerHTML = tip.textContent.replace(
+          new RegExp(query, "gi"),
+          match => `<mark>${match}</mark>`
+        );
+        found = true;
+      } else {
+        tip.innerHTML = tip.textContent; // reset
+      }
+    });
+
+    let collapse = item.querySelector(".accordion-collapse");
+    if (found) {
+      collapse.classList.add("show");
+    } else {
+      collapse.classList.remove("show");
+    }
+  });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Enhanced file upload page with better card design and visual hierarchy -->
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-6 col-md-8">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-5">
+          <div class="text-center mb-4">
+            <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+              <span style="font-size: 2rem;">📁</span>
+            </div>
+            <h2 class="fw-bold mb-2">File Security Scanner</h2>
+            <p class="text-muted">Upload a file to scan for malware and security threats</p>
+          </div>
+
+          <form method="post" enctype="multipart/form-data" id="fileScanForm">
+            {% csrf_token %}
+            <div class="mb-4">
+              <label for="fileInput" class="form-label fw-medium">Select File</label>
+              <input type="file" name="file" id="fileInput" class="form-control form-control-lg" required>
+              <div class="form-text">
+                <small class="text-muted">
+                  <span class="me-1">📋</span> Supported formats: All file types accepted for security analysis
+                </small>
+              </div>
+            </div>
+            
+            <div class="mb-4">
+              <label for="passwordInput" class="form-label fw-medium">Password <span class="text-muted">(optional)</span></label>
+              <input type="password" name="password" id="passwordInput" class="form-control" placeholder="Enter password if file is encrypted">
+              <div class="form-text">
+                <small class="text-muted">
+                  <span class="me-1">🔐</span> If the file (ZIP/RAR) is password-protected, enter the password here
+                </small>
+              </div>
+            </div>
+            
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary btn-lg rounded-pill py-3">
+                <span class="me-2">🔍</span> Scan File for Threats
+              </button>
+            </div>
+          </form>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading spinner (hidden by default) -->
+  <div id="loadingSpinner" class="text-center mt-5" style="display:none;">
+    <div class="card shadow-sm border-0 rounded-4">
+      <div class="card-body p-5 text-center">
+        <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
+          <span class="visually-hidden">Scanning...</span>
+        </div>
+        <h5 class="mb-2">Scanning Your File</h5>
+        <p class="text-muted mb-0">⏳ Please wait while we analyze your file for security threats...</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById("fileScanForm").addEventListener("submit", function() {
+    // Show the spinner when form is submitted
+    document.getElementById("loadingSpinner").style.display = "block";
+  });
+</script>
+{% endblock %}

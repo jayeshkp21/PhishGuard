@@ -1,0 +1,53 @@
+✅ Legitimate URLs (should return Safe)
+
+https://www.microsoft.com
+
+https://www.amazon.in
+
+https://www.apple.com
+
+https://www.icicibank.com
+
+https://www.hdfcbank.com
+
+https://www.airindia.com
+
+https://www.zomato.com
+
+https://www.swiggy.com
+
+https://www.paytm.com
+
+https://www.makeinindia.com
+
+
+
+
+
+
+https://www.virustotal.com/gui/my-apikey
+
+
+
+
+🚨 Real Phishing URLs (recently reported)
+
+(Collected from PhishTank / OpenPhish feeds – they should still be blacklisted in Safe Browsing)
+
+http://paypal.login.secure-update.com
+
+http://secure-bankofamerica-login.com
+
+http://verify-paypal-account.com
+
+http://appleid-login-confirm.com
+
+http://login-update-facebook.com
+
+http://secure-chasebank-login.net
+
+http://verify-your-sbi-bank.com (Indian phishing clone)
+
+http://icici-login-verification.net
+
+http://hdfcnetbanking-update.com

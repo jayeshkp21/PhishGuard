@@ -1,0 +1,74 @@
+{
+  "General Online Safety": [
+    "Always keep your operating system and applications updated.",
+    "Use a reputable antivirus and keep it updated regularly.",
+    "Do not download files from unknown or untrusted websites.",
+    "Be cautious when using public Wi-Fi networks.",
+    "Regularly back up important data to an external drive or secure cloud service.",
+    "Lock your device when not in use, even for short breaks.",
+    "Only install apps from official stores like Google Play or Apple App Store."
+  ],
+  "Safe Browsing (URLs & Links)": [
+    "Check the domain spelling before entering credentials.",
+    "Look for HTTPS padlock before making payments.",
+    "Avoid clicking on shortened URLs unless from trusted sources.",
+    "Hover over links to preview the actual destination.",
+    "Do not trust pop-up warnings that urge immediate downloads.",
+    "Bookmark important websites instead of typing them manually.",
+    "Verify website certificates by clicking the padlock in the browser."
+  ],
+  "Email Security & Spam": [
+    "Never click on links in unsolicited emails.",
+    "Check the sender’s address carefully — attackers often use lookalike domains.",
+    "Do not open attachments from unknown senders.",
+    "Be cautious of emails urging immediate financial transactions.",
+    "Beware of grammar mistakes and unusual language in emails.",
+    "Report phishing emails to your email provider.",
+    "Do not reply to spam emails, as it confirms your email is active."
+  ],
+  "Passwords & Authentication": [
+    "Use strong passwords with at least 12 characters including symbols.",
+    "Never reuse the same password across multiple accounts.",
+    "Enable two-factor authentication (2FA) wherever possible.",
+    "Avoid writing down passwords on paper or sticky notes.",
+    "Change passwords immediately if you suspect a breach.",
+    "Consider using a trusted password manager.",
+    "Do not share passwords with anyone, even friends or colleagues."
+  ],
+  "Social Media Safety": [
+    "Limit the amount of personal information you share publicly.",
+    "Review and update privacy settings regularly.",
+    "Do not accept friend requests from strangers.",
+    "Be cautious of links or attachments sent via direct messages.",
+    "Disable location sharing unless necessary.",
+    "Think twice before posting sensitive photos or data.",
+    "Log out of accounts when using shared or public devices."
+  ],
+  "Device & Network Security": [
+    "Change default router passwords immediately after setup.",
+    "Update your router’s firmware regularly.",
+    "Use WPA3 or WPA2 encryption on your Wi-Fi.",
+    "Turn off Bluetooth when not in use.",
+    "Review devices connected to your network periodically.",
+    "Use a VPN when connecting to public Wi-Fi.",
+    "Avoid plugging in unknown USB drives or devices."
+  ],
+  "Phishing Awareness": [
+    "Be suspicious of emails urging immediate action.",
+    "Check for subtle misspellings in domain names (e.g., go0gle.com).",
+    "Verify the authenticity of unexpected attachments.",
+    "If unsure, contact the organization through official channels.",
+    "Beware of scare tactics like 'your account will be closed immediately.'",
+    "Phishing is not limited to email — it can happen via SMS (smishing) or calls (vishing).",
+    "Do not trust links shared via social media comments."
+  ],
+  "Malware & Ransomware Protection": [
+    "Avoid downloading pirated software or media.",
+    "Keep your browser and plugins updated.",
+    "Regularly scan your system with anti-malware tools.",
+    "Do not enable macros in Microsoft Office documents unless trusted.",
+    "Use ad-blockers to reduce exposure to malicious ads.",
+    "Disconnect from the internet if you suspect a ransomware attack.",
+    "Maintain offline backups to restore files in case of ransomware."
+  ]
+}

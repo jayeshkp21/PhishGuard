@@ -1,0 +1,169 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Enhanced IP checker with improved card design and better layout -->
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-5">
+          <div class="text-center mb-4">
+            <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px;">
+              <span style="font-size: 1.8rem;">🌐</span>
+            </div>
+            <h2 class="fw-bold mb-2">IP Reputation Checker</h2>
+            <p class="text-muted">Enter an IPv4/IPv6 address to check its reputation using VirusTotal</p>
+          </div>
+
+          <!-- Input form -->
+          <form method="POST" action="{% url 'ip_check' %}" class="mb-4" id="ipCheckForm">
+            {% csrf_token %}
+            <div class="mb-3">
+              <label for="ipInput" class="form-label fw-medium">IP Address</label>
+              <div class="input-group input-group-lg">
+                <span class="input-group-text border-end-0">🕵️</span>
+                <input type="text" name="ip" id="ipInput" class="form-control border-start-0" placeholder="e.g. 8.8.8.8" required>
+                <button class="btn btn-primary px-4" type="submit">Check IP</button>
+              </div>
+              <div class="form-text">
+                <small class="text-muted">
+                  <span class="me-1">💡</span> Examples: 1.1.1.1, 8.8.8.8, 2001:4860:4860::8888
+                </small>
+              </div>
+            </div>
+          </form>
+
+          <!-- Loading Spinner -->
+          <div id="loadingSpinner" class="text-center my-5" style="display:none;">
+            <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+              <span class="visually-hidden">Checking...</span>
+            </div>
+            <p class="mt-3 text-muted">⏳ Checking IP reputation... Please wait.</p>
+          </div>
+
+          {% if result %}
+          <!-- Enhanced result display with better visual hierarchy -->
+          <div class="mt-4">
+            <div class="text-center mb-4">
+              <h4 class="fw-bold">Analysis Result</h4>
+            </div>
+            
+            <div class="p-4 rounded-3 mb-4">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <h6 class="mb-3">IP Details</h6>
+                  <ul class="list-unstyled mb-0">
+                    <li class="mb-2"><strong>IP Address:</strong> <code class="bg-body-secondary px-2 py-1 rounded">{{ result.ip }}</code></li>
+                    <li class="mb-2"><strong>Verdict:</strong>
+                      {% if result.verdict == "malicious" %}
+                        <span class="badge bg-danger ms-2">🚨 Malicious</span>
+                      {% elif result.verdict == "safe" %}
+                        <span class="badge bg-success ms-2">✅ Safe</span>
+                      {% else %}
+                        <span class="badge bg-warning text-dark ms-2">❓ Unknown</span>
+                      {% endif %}
+                    </li>
+                    <li class="mb-2"><strong>Source:</strong> <span class="text-muted">{{ result.source }}</span></li>
+                    {% if result.reason %}<li class="mb-2"><strong>Reason:</strong> <span class="text-muted">{{ result.reason }}</span></li>{% endif %}
+                    {% if result.error %}<li class="text-danger"><strong>Error:</strong> {{ result.error }}</li>{% endif %}
+                  </ul>
+                </div>
+
+                <div class="col-md-6">
+                  <h6 class="mb-3">Vendor Statistics</h6>
+                  <div class="row g-2">
+                    <div class="col-6">
+                      <div class="text-center p-2 bg-success bg-opacity-10 rounded">
+                        <div class="fw-bold text-success">{{ result.stats.harmless }}</div>
+                        <small class="text-muted">🟢 Harmless</small>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="text-center p-2 bg-danger bg-opacity-10 rounded">
+                        <div class="fw-bold text-danger">{{ result.stats.malicious }}</div>
+                        <small class="text-muted">🔴 Malicious</small>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="text-center p-2 bg-warning bg-opacity-10 rounded">
+                        <div class="fw-bold text-warning">{{ result.stats.suspicious }}</div>
+                        <small class="text-muted">🟡 Suspicious</small>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="text-center p-2 bg-secondary bg-opacity-10 rounded">
+                        <div class="fw-bold text-secondary">{{ result.stats.undetected }}</div>
+                        <small class="text-muted">⚪ Undetected</small>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Centered pie chart with fixed width -->
+            <div class="mb-4">
+              <h5 class="text-center mb-3">Vendor Distribution</h5>
+              <div class="d-flex justify-content-center">
+                <div style="max-width: 320px; margin: auto;">
+                  <canvas id="ipChart" width="320" height="320"></canvas>
+                </div>
+              </div>
+            </div>
+
+            {% if result.ai_tips %}
+              <!-- Enhanced AI tips with danger accent styling -->
+              <div class="p-4 bg-danger bg-opacity-10 border border-danger-subtle rounded-3">
+                <h5 class="text-danger mb-3">🤖 AI Security Tips</h5>
+                <p>{{ result.ai_tips|linebreaks }}</p>
+              </div>
+            {% endif %}
+            
+          {% endif %}
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if result %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+(function () {
+  const el = document.getElementById('ipChart');
+  if (!el) return;
+
+  const data = {
+    labels: ['Harmless', 'Malicious', 'Suspicious', 'Undetected'],
+    datasets: [{
+      data: [
+        {{ result.stats.harmless|default:0 }},
+        {{ result.stats.malicious|default:0 }},
+        {{ result.stats.suspicious|default:0 }},
+        {{ result.stats.undetected|default:0 }}
+      ],
+      backgroundColor: ['#28a745', '#dc3545', '#ffc107', '#6c757d']
+    }]
+  };
+
+  new Chart(el, {
+    type: 'pie',
+    data: data,
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+})();
+</script>
+{% endif %}
+<script>
+  document.getElementById("ipCheckForm").addEventListener("submit", function() {
+    document.getElementById("loadingSpinner").style.display = "block";
+  });
+</script>
+{% endblock %}

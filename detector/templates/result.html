@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Enhanced result page with better card layout and visual hierarchy -->
+<div class="container my-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-8 col-xl-7">
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-5">
+
+          <div class="text-center mb-4">
+            <h2 class="fw-bold mb-2">🔍 URL Scan Result</h2>
+            <p class="text-muted">Security analysis completed</p>
+          </div>
+
+          {% if error %}
+            <div class="alert alert-danger rounded-3">
+              <strong>⚠️ Error:</strong> {{ error }}
+            </div>
+          {% endif %}
+
+          <!-- Improved result display with better spacing and typography -->
+          <div class="mb-4">
+            <div class="p-4 rounded-3">
+              <div class="row g-3 border rounded-3">
+                <div class="col-12">
+                  <h5 class="mb-3">Scan Details</h5>
+                </div>
+                <div class="col-md-6">
+                  <strong>URL:</strong>
+                  <div class="text-break small text-muted">{{ url }}</div>
+                </div>
+                <div class="col-md-6">
+                  <strong>Verdict:</strong>
+                  {% if verdict == "phishing" %}
+                    <span class="badge bg-danger ms-2">🚨 Phishing</span>
+                  {% elif verdict == "safe" %}
+                    <span class="badge bg-success ms-2">✅ Safe</span>
+                  {% elif verdict == "suspicious" %}
+                    <span class="badge bg-warning text-dark ms-2">⚠️ Suspicious</span>
+                  {% else %}
+                    <span class="badge bg-secondary ms-2">❓ Unknown</span>
+                  {% endif %}
+                </div>
+                <div class="col-md-6">
+                  <strong>Source:</strong> <span class="text-muted">{{ source }}</span>
+                </div>
+                {% if reason %}
+                <div class="col-md-6">
+                  <strong>Reason:</strong> <span class="text-muted">{{ reason }}</span>
+                </div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Enhanced vendor stats with better visual design -->
+          <div class="mb-4">
+            <h5 class="mb-3">Vendor Analysis</h5>
+            <div class="row g-3">
+              <div class="col-6 col-md-3">
+                <div class="text-center p-3 bg-success bg-opacity-10 rounded-3">
+                  <div class="h4 mb-1 text-success">{{ stats.harmless }}</div>
+                  <small class="text-muted">🟢 Harmless</small>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="text-center p-3 bg-danger bg-opacity-10 rounded-3">
+                  <div class="h4 mb-1 text-danger">{{ stats.malicious }}</div>
+                  <small class="text-muted">🔴 Malicious</small>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="text-center p-3 bg-warning bg-opacity-10 rounded-3">
+                  <div class="h4 mb-1 text-warning">{{ stats.suspicious }}</div>
+                  <small class="text-muted">🟡 Suspicious</small>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="text-center p-3 bg-secondary bg-opacity-10 rounded-3">
+                  <div class="h4 mb-1 text-secondary">{{ stats.undetected }}</div>
+                  <small class="text-muted">⚪ Undetected</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Centered chart with fixed width container -->
+          <div class="mb-4">
+            <h5 class="mb-3 text-center">Vendor Distribution</h5>
+            <div class="d-flex justify-content-center">
+              <div style="max-width: 320px; margin: auto;">
+                <canvas id="urlChart" width="320" height="320"></canvas>
+              </div>
+            </div>
+          </div>
+
+          {% if ai_tips %}
+            <!-- Enhanced AI tips section with danger accent -->
+            <div class="p-4 bg-danger bg-opacity-10 border border-danger-subtle rounded-3">
+              <h5 class="text-danger mb-3">🤖 AI Security Tips</h5>
+              <p>{{ ai_tips|linebreaks }}</p>
+            </div>
+          {% endif %}
+
+          <div class="text-center mt-4">
+            <a href="{% url 'home' %}" class="btn btn-outline-primary rounded-pill px-4">
+              ← Scan Another URL
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+(function () {
+  const el = document.getElementById('urlChart');
+  if (!el) return;
+
+  const data = {
+    labels: ['Harmless', 'Malicious', 'Suspicious', 'Undetected'],
+    datasets: [{
+      data: [
+        {{ stats.harmless|default:0 }},
+        {{ stats.malicious|default:0 }},
+        {{ stats.suspicious|default:0 }},
+        {{ stats.undetected|default:0 }}
+      ],
+      backgroundColor: ['#28a745', '#dc3545', '#ffc107', '#6c757d']
+    }]
+  };
+
+  new Chart(el, {
+    type: 'pie',
+    data: data,
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { position: 'bottom' }
+      }
+    }
+  });
+})();
+</script>
+{% endblock %}
